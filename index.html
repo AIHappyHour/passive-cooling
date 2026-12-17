@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passive cooling — Before there was AC, there was Arab Chic</title>
+  <meta name="description" content="Explore five traditional Emirati passive cooling techniques—barjeel, mashrabiya, hawsh, sikka, and jus bahar—and how they inspire modern low-carbon architecture.">
+  <meta name="theme-color" content="#2b231c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b231c'/%3E%3Cpath d='M9 26V8h14v18M13 26v-9h6v9M9 13h14M16 8v5' stroke='%23cbb08d' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <style>
+    /* =====================================================================
+       Pure system-font low-carbon design system — zero external requests
+       ===================================================================== */
+    :root {
+      --bg-page: #f5efe6;
+      --bg-ink: #1e1813;
+      --ink-body: #2c241d;
+      --ink-muted: #5a4e42;
+      --ink-light: #faf6f0;
+      --border-soft: rgba(44, 36, 29, 0.14);
+
+      /* Confirmed project palette */
+      --c-barjeel: #7b614b;
+      --c-mashrabiya: #85684e;
+      --c-hawsh: #815d40;
+      --c-sikka: #5e432e;
+      --c-jus-bahar: #cbb08d;
+      --c-closing-cool: #5e7580;
+      --c-closing-warm: #c69e74;
+
+      --rail-w: 64px;
+      --radius: 10px;
+      --shadow-drawer: -12px 0 40px rgba(20, 14, 9, 0.35);
+
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #f0b45b;
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-ink);
+      color: var(--ink-light);
+      padding: 0.75rem 1.25rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       Option B: Pinned vertical rail (desktop) / slim sticky bar (mobile)
+       ===================================================================== */
+    .side-rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--rail-w);
+      background: #1f1914;
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0.4rem;
+      z-index: 90;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rail-home,
+    .rail-impact {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 246, 240, 0.28);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rail-home:hover,
+    .rail-impact:hover {
+      background: rgba(250, 246, 240, 0.14);
+      border-color: rgba(250, 246, 240, 0.65);
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .rail-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .rail-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .rail-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--dot-color, #cbb08d);
+      border: 2px solid rgba(250, 246, 240, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rail-btn[aria-expanded="true"] .rail-dot,
+    .rail-btn:hover .rail-dot {
+      transform: scale(1.28);
+      border-color: #ffffff;
+    }
+
+    .rail-label {
+      position: absolute;
+      left: 52px;
+      background: #1f1914;
+      color: var(--ink-light);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .rail-btn:hover .rail-label,
+    .rail-btn:focus-visible .rail-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    main,
+    footer.site-footer {
+      margin-left: var(--rail-w);
+    }
+
+    /* =====================================================================
+       Hero
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 92svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background-color: #2c241d;
+      color: var(--ink-light);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(24, 18, 13, 0.88) 0%,
+        rgba(24, 18, 13, 0.48) 46%,
+        rgba(24, 18, 13, 0.25) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      padding: 5rem clamp(1.25rem, 5vw, 4rem) clamp(3rem, 7vh, 5.5rem);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.9rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e4cfa9;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      line-height: 1.03;
+    }
+
+    .hero-sub {
+      margin: 1rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.7vw, 1.95rem);
+      line-height: 1.3;
+      color: #f4e6cf;
+    }
+
+    .hero-lead {
+      margin: 1.35rem 0 0;
+      max-width: 58ch;
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      color: rgba(250, 246, 240, 0.9);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 2rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 246, 240, 0.65);
+      background: rgba(30, 24, 19, 0.55);
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: rgba(203, 176, 141, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       Dunes intro + Hu et al. (2023) stats strip
+       ===================================================================== */
+    .intro-dunes {
+      position: relative;
+      overflow: hidden;
+      background-color: #c9a77e;
+      color: #211811;
+      padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.25rem, 5vw, 4rem);
+    }
+
+    .intro-dunes-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .intro-dunes-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(245, 239, 230, 0.90) 0%,
+        rgba(245, 239, 230, 0.80) 60%,
+        rgba(245, 239, 230, 0.92) 100%
+      );
+    }
+
+    .intro-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .intro-inner h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      max-width: 24ch;
+    }
+
+    .intro-inner p {
+      margin: 0 0 1rem;
+      max-width: 64ch;
+      font-size: 1.05rem;
+    }
+
+    .stats-grid {
+      margin: 2.5rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 252, 247, 0.86);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--c-barjeel);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.25rem;
+    }
+
+    .stat-card:nth-child(2) { border-top-color: var(--c-hawsh); }
+    .stat-card:nth-child(3) { border-top-color: var(--c-sikka); }
+
+    .stat-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.05;
+      color: var(--bg-ink);
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.93rem;
+      color: var(--ink-body);
+    }
+
+    .source-line {
+      margin: 0.95rem 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       5 vertical strip columns (interactive launcher for Option B drawer)
+       ===================================================================== */
+    .techniques-band {
+      background: var(--bg-ink);
+      color: var(--ink-light);
+      padding-top: 3rem;
+    }
+
+    .section-head {
+      max-width: 980px;
+      margin: 0 auto 2rem;
+      padding: 0 clamp(1.25rem, 5vw, 4rem);
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.7rem, 3.3vw, 2.45rem);
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 58ch;
+      color: rgba(250, 246, 240, 0.82);
+    }
+
+    .strip-grid {
+      display: flex;
+      width: 100%;
+      min-height: 76svh;
+    }
+
+    .strip-card {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      overflow: hidden;
+      background-color: var(--strip-color, #5e432e);
+      border-right: 1px solid rgba(250, 246, 240, 0.14);
+      display: flex;
+      align-items: flex-end;
+      transition: flex-grow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .strip-card:last-child {
+      border-right: 0;
+    }
+
+    .strip-card:hover,
+    .strip-card:focus-visible {
+      flex-grow: 1.65;
+    }
+
+    .strip-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s ease;
+    }
+
+    .strip-card:hover .strip-img {
+      transform: scale(1.04);
+    }
+
+    .strip-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(22, 16, 11, 0.90) 0%,
+        rgba(22, 16, 11, 0.42) 48%,
+        rgba(22, 16, 11, 0.18) 100%
+      );
+    }
+
+    .strip-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 1.5rem 1.25rem 2rem;
+      color: var(--ink-light);
+    }
+
+    .strip-index {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f0d9b5;
+      margin-bottom: 0.4rem;
+    }
+
+    .strip-swatch {
+      display: block;
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--strip-color, #cbb08d);
+      margin-bottom: 0.65rem;
+    }
+
+    .strip-title {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      line-height: 1.15;
+    }
+
+    .strip-tagline {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: rgba(250, 246, 240, 0.88);
+    }
+
+    .strip-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(250, 246, 240, 0.6);
+    }
+
+    /* =====================================================================
+       Option B Slide-over Drawer
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 13, 9, 0.62);
+      z-index: 120;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(760px, 100vw);
+      background: var(--bg-page);
+      color: var(--ink-body);
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--accent, var(--c-barjeel));
+      color: var(--accent-ink, #faf6f0);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer-kicker {
+      margin: 0 0 0.2rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      line-height: 1.15;
+    }
+
+    .drawer-subtitle {
+      margin: 0.3rem 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .drawer-close {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .drawer-close:hover {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 1.75rem clamp(1.25rem, 4vw, 2.25rem) 2.5rem;
+    }
+
+    .drawer-intro {
+      margin: 0 0 1rem;
+      font-size: 1.03rem;
+      max-width: 62ch;
+    }
+
+    .mechanism-box {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.2rem;
+      background: #ece3d5;
+      border-left: 4px solid var(--accent, var(--c-barjeel));
+      border-radius: 0 8px 8px 0;
+    }
+
+    .mechanism-box strong {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      color: var(--ink-body);
+    }
+
+    .mechanism-box p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .drawer-section-title {
+      margin: 2rem 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+
+    /* Then vs. Now interactive comparison slider */
+    .compare-wrap {
+      margin: 0;
+    }
+
+    .compare {
+      --pos: 50%;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--accent, #5e432e);
+      user-select: none;
+    }
+
+    .compare img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .compare-before {
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transform: translateX(-1px);
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #faf6f0;
+      color: #1e1813;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .compare-tag {
+      position: absolute;
+      top: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(24, 18, 13, 0.72);
+      color: #faf6f0;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .compare-tag--then { left: 0.75rem; }
+    .compare-tag--now { right: 0.75rem; }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+    }
+
+    .compare-range:focus-visible ~ .compare-handle {
+      outline: 3px solid #f0b45b;
+      outline-offset: 2px;
+    }
+
+    .compare-captions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .cap-card {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding: 0.65rem 0.8rem;
+      background: #efe7da;
+      border-radius: 6px;
+    }
+
+    .cap-card strong {
+      color: var(--ink-body);
+    }
+
+    /* Extra modern case studies */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .case-card {
+      margin: 0;
+      background: #fffcf7;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .case-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #e2d5c3;
+    }
+
+    .case-card figcaption {
+      padding: 0.85rem 0.95rem 1rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .case-card h4 {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--bg-ink);
+    }
+
+    /* Lightweight click-to-load YouTube-nocookie facade */
+    .video-block {
+      margin-top: 0.75rem;
+    }
+
+    .video-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1c1611;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--ink-light);
+    }
+
+    .video-shell iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-load-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 1.5rem;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: radial-gradient(circle at center, rgba(123, 97, 75, 0.35), rgba(24, 18, 13, 0.92));
+      color: var(--ink-light);
+      justify-content: center;
+      text-align: center;
+    }
+
+    .video-load-btn:hover .play-circle {
+      transform: scale(1.08);
+      background: var(--c-jus-bahar);
+      color: #1e1813;
+    }
+
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .video-meta {
+      font-size: 0.8rem;
+      opacity: 0.82;
+      max-width: 44ch;
+    }
+
+    .drawer-footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.5rem;
+      background: #ebe2d3;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .drawer-nav-btn {
+      border: 1px solid rgba(44, 36, 29, 0.28);
+      background: #fffcf7;
+      color: var(--ink-body);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.86rem;
+      transition: background-color 0.18s ease;
+    }
+
+    .drawer-nav-btn:hover {
+      background: #e1d5c2;
+    }
+
+    /* =====================================================================
+       Closing sections (#5e7580 cool slate & #c69e74 warm sand)
+       ===================================================================== */
+    .closing-band {
+      padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+    }
+
+    .closing-cool {
+      background: var(--c-closing-cool);
+      color: #f7fafb;
+    }
+
+    .closing-cool-deep {
+      background: #435760;
+      color: #f7fafb;
+    }
+
+    .closing-warm {
+      background: var(--c-closing-warm);
+      color: #1f1711;
+    }
+
+    .closing-grid {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .closing-grid--flip .closing-media {
+      order: 2;
+    }
+
+    .closing-media {
+      margin: 0;
+    }
+
+    .closing-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .closing-copy h2 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .closing-copy p {
+      margin: 0 0 0.9rem;
+      max-width: 56ch;
+    }
+
+    .closing-cool .source-line,
+    .closing-cool-deep .source-line {
+      color: rgba(247, 250, 251, 0.84);
+    }
+
+    .closing-warm .source-line {
+      color: rgba(31, 23, 17, 0.78);
+    }
+
+    .closing-quote {
+      margin: 0 0 1rem;
+      padding-left: 1.15rem;
+      border-left: 3px solid #1f1711;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 2.4vw, 1.62rem);
+      line-height: 1.4;
+    }
+
+    .quote-by {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Collapsible sources & footer */
+    .sources-section {
+      background: #ece3d5;
+      color: var(--ink-body);
+      padding: 2.25rem clamp(1.25rem, 5vw, 4rem);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .sources-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .sources-details summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sources-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .sources-details summary::after {
+      content: "+";
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+    }
+
+    .sources-details[open] summary::after {
+      content: "−";
+    }
+
+    .sources-list {
+      margin: 1rem 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .sources-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .site-footer {
+      background: #1f1914;
+      color: var(--ink-light);
+      padding: 2.75rem clamp(1.25rem, 5vw, 4rem) 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--c-jus-bahar);
+      flex-shrink: 0;
+      background: #3a3026;
+    }
+
+    .footer-text {
+      flex: 1 1 320px;
+    }
+
+    .footer-name {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: rgba(250, 246, 240, 0.78);
+      max-width: 62ch;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: #e4cfa9;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(228, 207, 169, 0.45);
+      padding-bottom: 1px;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: #faf6f0;
+      color: #faf6f0;
+    }
+
+    /* =====================================================================
+       Responsive: mobile / tablet (< 960px)
+       ===================================================================== */
+    @media (max-width: 959px) {
+      .side-rail {
+        display: none;
+      }
+
+      main,
+      footer.site-footer {
+        margin-left: 0;
+      }
+
+      .mobile-bar {
+        position: sticky;
+        top: 0;
+        z-index: 95;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        overflow-x: auto;
+        padding: 0.6rem 0.9rem;
+        background: rgba(31, 25, 20, 0.96);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        scrollbar-width: none;
+      }
+
+      .mobile-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-pill {
+        flex: 0 0 auto;
+        border: 1px solid rgba(250, 246, 240, 0.25);
+        background: transparent;
+        color: var(--ink-light);
+        text-decoration: none;
+        padding: 0.35rem 0.78rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .mobile-pill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--dot-color, #cbb08d);
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .strip-grid {
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      .strip-card {
+        flex: none;
+        width: 100%;
+        min-height: 220px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(250, 246, 240, 0.14);
+      }
+
+      .strip-card:hover,
+      .strip-card:focus-visible {
+        flex-grow: 0;
+      }
+
+      .compare-captions,
+      .case-grid,
+      .closing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .closing-grid--flip .closing-media {
+        order: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#techniques" class="skip-link">Skip to passive cooling techniques</a>
+
+  <!-- Desktop sticky vertical rail -->
+  <aside class="side-rail" aria-label="Quick navigation">
+    <a class="rail-home" href="#top" aria-label="Back to top" title="Back to top">PC</a>
+    <nav class="rail-nav" aria-label="Cooling techniques">
+      <button type="button" class="rail-btn" data-open-drawer="barjeel" aria-controls="drawer-barjeel" aria-expanded="false" style="--dot-color: var(--c-barjeel);">
+        <span class="rail-dot" aria-hidden="true"></span>
+        <span class="rail-label">Barjeel</span>
+      </button>
+      <button type="button" class="rail-btn" data-open-drawer="mashrabiya" aria-controls="drawer-mashrabiya" aria-expanded="false" style="--dot-color: var(--c-mashrabiya);">
+        <span class="rail-dot" aria-hidden="true"></span>
+        <span class="rail-label">Mashrabiya</span>
+      </button>
+      <button type="button" class="rail-btn" data-open-drawer="hawsh" aria-controls="drawer-hawsh" aria-expanded="false" style="--dot-color: var(--c-hawsh);">
+        <span class="rail-dot" aria-hidden="true"></span>
+        <span class="rail-label">Hawsh</span>
+      </button>
+      <button type="button" class="rail-btn" data-open-drawer="sikka" aria-controls="drawer-sikka" aria-expanded="false" style="--dot-color: var(--c-sikka);">
+        <span class="rail-dot" aria-hidden="true"></span>
+        <span class="rail-label">Sikka</span>
+      </button>
+      <button type="button" class="rail-btn" data-open-drawer="jus-bahar" aria-controls="drawer-jus-bahar" aria-expanded="false" style="--dot-color: var(--c-jus-bahar);">
+        <span class="rail-dot" aria-hidden="true"></span>
+        <span class="rail-label">Jus Bahar</span>
+      </button>
+    </nav>
+    <a class="rail-impact" href="#impact" aria-label="Why it matters" title="Why it matters">↓</a>
+  </aside>
+
+  <!-- Mobile sticky horizontal bar -->
+  <nav class="mobile-bar" aria-label="Mobile navigation">
+    <a class="mobile-pill" href="#top">Top</a>
+    <button type="button" class="mobile-pill" data-open-drawer="barjeel" style="--dot-color: var(--c-barjeel);">
+      <span class="mobile-pill-dot" aria-hidden="true"></span>Barjeel
+    </button>
+    <button type="button" class="mobile-pill" data-open-drawer="mashrabiya" style="--dot-color: var(--c-mashrabiya);">
+      <span class="mobile-pill-dot" aria-hidden="true"></span>Mashrabiya
+    </button>
+    <button type="button" class="mobile-pill" data-open-drawer="hawsh" style="--dot-color: var(--c-hawsh);">
+      <span class="mobile-pill-dot" aria-hidden="true"></span>Hawsh
+    </button>
+    <button type="button" class="mobile-pill" data-open-drawer="sikka" style="--dot-color: var(--c-sikka);">
+      <span class="mobile-pill-dot" aria-hidden="true"></span>Sikka
+    </button>
+    <button type="button" class="mobile-pill" data-open-drawer="jus-bahar" style="--dot-color: var(--c-jus-bahar);">
+      <span class="mobile-pill-dot" aria-hidden="true"></span>Jus Bahar
+    </button>
+    <a class="mobile-pill" href="#impact">Impact</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero (eager LCP image for fast first paint) -->
+    <header class="hero">
+      <img
+        class="hero-img"
+        src="images/hero-cityscape.webp"
+        alt="Modern Dubai desert cityscape illuminated in golden light"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">UAE vernacular architecture · Then &amp; now</p>
+        <h1>Passive cooling</h1>
+        <p class="hero-sub">Before there was AC, there was Arab Chic.</p>
+        <p class="hero-lead">
+          You already know this skyline from postcards and movies. Behind the glass towers, though, desert architecture holds older, quieter wisdom for keeping buildings cool without plugging them in.
+        </p>
+        <a class="hero-cta" href="#techniques">Explore the five techniques <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+
+    <!-- Dunes intro + Hu et al. (2023) stats -->
+    <section class="intro-dunes" aria-labelledby="intro-heading">
+      <img
+        class="intro-dunes-bg"
+        src="images/dunes-bg.webp"
+        alt="Sweeping desert sand dunes in warm sunlight"
+        loading="lazy"
+        decoding="async"
+      >
+      <div class="intro-dunes-scrim" aria-hidden="true"></div>
+      <div class="intro-inner">
+        <h2 id="intro-heading">Living comfortably in the desert started long before air conditioning</h2>
+        <p>
+          For generations across the Gulf, builders worked with wind, shade, geometry, and local stone instead of fighting the climate. Those ideas did not become obsolete when modern cities went vertical—many are coming back inside airports, museums, research campuses, and homes.
+        </p>
+        <p>
+          A 2023 systematic review found that passive cooling strategies can deliver measurable comfort and energy gains today:
+        </p>
+        <div class="stats-grid" role="list">
+          <div class="stat-card" role="listitem">
+            <span class="stat-value">Up to 2.2°C</span>
+            <span class="stat-label">lower indoor temperatures</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-value">31%</span>
+            <span class="stat-label">reduction in cooling loads</span>
+          </div>
+          <div class="stat-card" role="listitem">
+            <span class="stat-value">~29%</span>
+            <span class="stat-label">overall energy savings</span>
+          </div>
+        </div>
+        <p class="source-line">Source: Urban Climate, Hu et al. (2023).</p>
+      </div>
+    </section>
+
+    <!-- 5 vertical strip columns -->
+    <section id="techniques" class="techniques-band" aria-labelledby="techniques-heading">
+      <div class="section-head">
+        <h2 id="techniques-heading">Five techniques, then and now</h2>
+        <p>Select any column to open its story, slide between historical and modern designs, and inspect real-world examples.</p>
+      </div>
+
+      <div class="strip-grid">
+        <button type="button" class="strip-card" data-open-drawer="barjeel" aria-controls="drawer-barjeel" aria-expanded="false" style="--strip-color: var(--c-barjeel);">
+          <img class="strip-img" src="images/barjeel-strip.webp" alt="Traditional barjeel wind tower rising against the sky" loading="lazy" decoding="async">
+          <div class="strip-scrim" aria-hidden="true"></div>
+          <div class="strip-content">
+            <span class="strip-index">01</span>
+            <span class="strip-swatch" aria-hidden="true"></span>
+            <span class="strip-title">Barjeel</span>
+            <span class="strip-tagline">Wind towers that catch the slightest breeze</span>
+            <span class="strip-open">Open story →</span>
+          </div>
+        </button>
+
+        <button type="button" class="strip-card" data-open-drawer="mashrabiya" aria-controls="drawer-mashrabiya" aria-expanded="false" style="--strip-color: var(--c-mashrabiya);">
+          <img class="strip-img" src="images/mashrabiya-strip.webp" alt="Intricate geometric mashrabiya lattice screen casting soft shadows" loading="lazy" decoding="async">
+          <div class="strip-scrim" aria-hidden="true"></div>
+          <div class="strip-content">
+            <span class="strip-index">02</span>
+            <span class="strip-swatch" aria-hidden="true"></span>
+            <span class="strip-title">Mashrabiya</span>
+            <span class="strip-tagline">Lattice screens that filter harsh sun into airflow</span>
+            <span class="strip-open">Open story →</span>
+          </div>
+        </button>
+
+        <button type="button" class="strip-card" data-open-drawer="hawsh" aria-controls="drawer-hawsh" aria-expanded="false" style="--strip-color: var(--c-hawsh);">
+          <img class="strip-img" src="images/hawsh-strip.webp" alt="Shaded hawsh courtyard framed by warm earthen walls" loading="lazy" decoding="async">
+          <div class="strip-scrim" aria-hidden="true"></div>
+          <div class="strip-content">
+            <span class="strip-index">03</span>
+            <span class="strip-swatch" aria-hidden="true"></span>
+            <span class="strip-title">Hawsh</span>
+            <span class="strip-tagline">Inner courtyards that trap cool night air</span>
+            <span class="strip-open">Open story →</span>
+          </div>
+        </button>
+
+        <button type="button" class="strip-card" data-open-drawer="sikka" aria-controls="drawer-sikka" aria-expanded="false" style="--strip-color: var(--c-sikka);">
+          <img class="strip-img" src="images/sikka-strip.webp" alt="Narrow shaded sikka alleyway between historic walls" loading="lazy" decoding="async">
+          <div class="strip-scrim" aria-hidden="true"></div>
+          <div class="strip-content">
+            <span class="strip-index">04</span>
+            <span class="strip-swatch" aria-hidden="true"></span>
+            <span class="strip-title">Sikka</span>
+            <span class="strip-tagline">Narrow alleys built to shade streets and funnel wind</span>
+            <span class="strip-open">Open story →</span>
+          </div>
+        </button>
+
+        <button type="button" class="strip-card" data-open-drawer="jus-bahar" aria-controls="drawer-jus-bahar" aria-expanded="false" style="--strip-color: var(--c-jus-bahar);">
+          <img class="strip-img" src="images/jus-bahar-strip.webp" alt="Textured coral stone and lime plaster wall in coastal heritage architecture" loading="lazy" decoding="async">
+          <div class="strip-scrim" aria-hidden="true"></div>
+          <div class="strip-content">
+            <span class="strip-index">05</span>
+            <span class="strip-swatch" aria-hidden="true"></span>
+            <span class="strip-title">Jus Bahar</span>
+            <span class="strip-tagline">Coral stone walls that slow down the midday heat</span>
+            <span class="strip-open">Open story →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Closing Band 1: AC usage -->
+    <section id="impact" class="closing-band closing-cool" aria-labelledby="closing-ac-heading">
+      <div class="closing-grid">
+        <figure class="closing-media">
+          <img src="images/closing-ac.webp" alt="Rows of external air conditioning condenser units on a building facade" loading="lazy" decoding="async">
+        </figure>
+        <div class="closing-copy">
+          <h2 id="closing-ac-heading">When cooling runs on electricity alone</h2>
+          <p>
+            Mechanical air conditioning reshaped life in hot climates, allowing cities to grow faster and higher than ever before. Yet as global temperatures climb, relying exclusively on compressors locks buildings into a loop: the hotter it gets outside, the harder AC units run, pumping even more waste heat back onto the street.
+          </p>
+          <p class="source-line">Source: International Energy Agency, The Future of Cooling (2018).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Band 2: Electric grid pressure -->
+    <section class="closing-band closing-cool-deep" aria-labelledby="closing-grid-heading">
+      <div class="closing-grid closing-grid--flip">
+        <figure class="closing-media">
+          <img src="images/closing-electric-grid.webp" alt="High-voltage power lines and electrical grid infrastructure at dusk" loading="lazy" decoding="async">
+        </figure>
+        <div class="closing-copy">
+          <h2 id="closing-grid-heading">The grid feels every degree</h2>
+          <p>
+            Peak summer cooling demand already places immense stress on electricity grids worldwide—and that pressure rises fastest when buildings are sealed glass boxes with no passive backup. Reducing the cooling load through architecture first lets clean power go much further.
+          </p>
+          <p class="source-line">Source: IEA Commentary, Vautrin et al. (2026).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Band 3: Future city & quote -->
+    <section class="closing-band closing-warm" aria-labelledby="closing-future-heading">
+      <div class="closing-grid">
+        <figure class="closing-media">
+          <img src="images/closing-future-city.webp" alt="Concept view of a shaded future desert city blending wind towers and greenery" loading="lazy" decoding="async">
+        </figure>
+        <div class="closing-copy">
+          <h2 id="closing-future-heading">Designing forward with older eyes</h2>
+          <blockquote class="closing-quote">
+            “Perhaps as we build and grow our cities of the future, we don’t just look at the dominant global north for solutions but learn to incorporate indigenous traditional knowledge.”
+          </blockquote>
+          <p class="quote-by">— Nidhi Kumar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Sources -->
+    <section class="sources-section" aria-label="References">
+      <div class="sources-inner">
+        <details class="sources-details">
+          <summary>Sources &amp; further reading</summary>
+          <ol class="sources-list">
+            <li><em>Urban Climate</em>, Hu et al. (2023) — systematic review reporting passive cooling reductions of up to 2.2°C indoor temperature, 31% cooling load, and ~29% energy savings.</li>
+            <li>Foster + Partners, Masdar Institute (2010) — contemporary wind tower, self-shading facade, and courtyard microclimate architecture.</li>
+            <li>International Energy Agency, <em>The Future of Cooling</em> (2018).</li>
+            <li>IEA Commentary, Vautrin et al. (2026) — cooling demand and electricity grid impacts.</li>
+            <li>Barjeel ("Then") video: <a href="https://www.youtube.com/watch?v=aARLB7C0Les" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=aARLB7C0Les</a></li>
+            <li>Mashrabiya ("Now") video: <a href="https://www.youtube.com/watch?v=t5tLY9lyxI4&amp;t=79s" target="_blank" rel="noopener noreferrer">youtube.com/watch?v=t5tLY9lyxI4&amp;t=79s</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img class="footer-avatar" src="images/avatar.webp" alt="Portrait of Nidhi Kumar" loading="lazy" decoding="async">
+      <div class="footer-text">
+        <p class="footer-name">Nidhi Kumar</p>
+        <p class="footer-note">
+          Created by Nidhi Kumar for educational purposes. All third-party images belong to their respective creators—please reach out if you would like a credit updated or an image removed.
+        </p>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/nidhiskumar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:nidhiskumar@gmail.com">nidhiskumar@gmail.com</a>
+          <a href="https://www.nidhiskumar.com/" target="_blank" rel="noopener noreferrer">nidhiskumar.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <!-- =====================================================================
+       DRAWER 1: Barjeel (4 drawer images + YouTube-nocookie facade)
+       ===================================================================== -->
+  <aside id="drawer-barjeel" class="drawer" role="dialog" aria-modal="true" aria-labelledby="title-barjeel" hidden style="--accent: var(--c-barjeel); --accent-ink: #faf6f0;">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Technique 01 of 05</p>
+        <h2 id="title-barjeel" class="drawer-title">Barjeel</h2>
+        <p class="drawer-subtitle">Wind tower · catching breezes above street level</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close Barjeel panel">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        Rising above traditional Gulf houses like sculptural chimneys, barjeels turn faint, high-altitude breezes into natural indoor ventilation—without motors, ducts, or refrigerants.
+      </p>
+      <div class="mechanism-box">
+        <strong>How it cools</strong>
+        <p>Openings face all four directions so the tower catches wind from any angle, funneling cooler upper air down into the living room while drawing warm indoor air up and out through the opposite shaft.</p>
+      </div>
+
+      <h3 class="drawer-section-title">Then vs. now</h3>
+      <figure class="compare-wrap">
+        <div class="compare">
+          <img class="compare-after" src="images/barjeel-now-masdar.webp" alt="Modern wind tower at Masdar Institute in Abu Dhabi" loading="lazy" decoding="async">
+          <img class="compare-before" src="images/barjeel-then.webp" alt="Historic barjeel wind tower in traditional UAE architecture" loading="lazy" decoding="async">
+          <span class="compare-tag compare-tag--then">Then</span>
+          <span class="compare-tag compare-tag--now">Now</span>
+          <div class="compare-divider" aria-hidden="true"></div>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare traditional barjeel and Masdar Institute wind tower">
+          <span class="compare-handle" aria-hidden="true">↔</span>
+        </div>
+        <div class="compare-captions">
+          <div class="cap-card"><strong>Then:</strong> Traditional UAE courtyard-house wind tower designed for four-way airflow.</div>
+          <div class="cap-card"><strong>Now:</strong> Masdar Institute wind tower. Source: Foster + Partners, Masdar Institute (2010).</div>
+        </div>
+      </figure>
+
+      <h3 class="drawer-section-title">More modern echoes</h3>
+      <div class="case-grid">
+        <figure class="case-card">
+          <img src="images/barjeel-now-airport.webp" alt="Zayed International Airport roof structure designed for passive shading and airflow" loading="lazy" decoding="async">
+          <figcaption>
+            <h4>Zayed International Airport</h4>
+            Sweeping modern geometry echoes desert airflow principles on a civic scale, tempering heat across vast public halls.
+          </figcaption>
+        </figure>
+        <figure class="case-card">
+          <img src="images/barjeel-now-utah.webp" alt="Contemporary windcatcher house in Utah adapting passive desert cooling" loading="lazy" decoding="async">
+          <figcaption>
+            <h4>Utah windcatcher house</h4>
+            Arid-climate designers outside the Gulf still draw on wind-tower logic to draw cool night breezes through residential rooms.
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3 class="drawer-section-title">Watch how it works</h3>
+      <div class="video-block">
+        <div class="video-shell" data-embed="https://www.youtube-nocookie.com/embed/aARLB7C0Les?autoplay=1&amp;rel=0" data-title="How a traditional barjeel wind tower cools a room">
+          <button type="button" class="video-load-btn" data-load-video>
+            <span class="play-circle" aria-hidden="true">▶</span>
+            <span>Load video: Barjeel (“Then”)</span>
+            <span class="video-meta">Loads from youtube-nocookie.com only when you click</span>
+          </button>
+        </div>
+        <p class="source-line">Source: <a href="https://www.youtube.com/watch?v=aARLB7C0Les" target="_blank" rel="noopener noreferrer">YouTube (aARLB7C0Les)</a></p>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="drawer-nav-btn" data-open-drawer="jus-bahar">← Jus Bahar</button>
+      <button type="button" class="drawer-nav-btn" data-open-drawer="mashrabiya">Mashrabiya →</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       DRAWER 2: Mashrabiya (2 drawer images + YouTube-nocookie facade)
+       ===================================================================== -->
+  <aside id="drawer-mashrabiya" class="drawer" role="dialog" aria-modal="true" aria-labelledby="title-mashrabiya" hidden style="--accent: var(--c-mashrabiya); --accent-ink: #faf6f0;">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Technique 02 of 05</p>
+        <h2 id="title-mashrabiya" class="drawer-title">Mashrabiya</h2>
+        <p class="drawer-subtitle">Lattice screen · shade, airflow, and privacy</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close Mashrabiya panel">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        More than ornament, carved lattice screens turn blinding desert glare into soft daylight while keeping windows open to moving air and shaded from direct solar gain.
+      </p>
+      <div class="mechanism-box">
+        <strong>How it cools</strong>
+        <p>Dense geometric perforations block high-angle sunlight before it hits the glass, while tiny gaps let breezes pass through—creating natural shading, ventilation, and privacy all at once.</p>
+      </div>
+
+      <h3 class="drawer-section-title">Then vs. now</h3>
+      <figure class="compare-wrap">
+        <div class="compare">
+          <img class="compare-after" src="images/mashrabiya-now-masdar.webp" alt="Modern patterned mashrabiya facade shading windows in Abu Dhabi" loading="lazy" decoding="async">
+          <img class="compare-before" src="images/mashrabiya-then.webp" alt="Traditional carved wooden mashrabiya latticework screen" loading="lazy" decoding="async">
+          <span class="compare-tag compare-tag--then">Then</span>
+          <span class="compare-tag compare-tag--now">Now</span>
+          <div class="compare-divider" aria-hidden="true"></div>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare traditional mashrabiya screen and modern mashrabiya facade">
+          <span class="compare-handle" aria-hidden="true">↔</span>
+        </div>
+        <div class="compare-captions">
+          <div class="cap-card"><strong>Then:</strong> Hand-crafted wooden latticework moderating light, air, and privacy.</div>
+          <div class="cap-card"><strong>Now:</strong> Contemporary shaded screen facade. Source: Foster + Partners, Masdar Institute (2010).</div>
+        </div>
+      </figure>
+
+      <h3 class="drawer-section-title">Watch it in motion</h3>
+      <div class="video-block">
+        <div class="video-shell" data-embed="https://www.youtube-nocookie.com/embed/t5tLY9lyxI4?start=79&amp;autoplay=1&amp;rel=0" data-title="Modern kinetic mashrabiya facade responding to sunlight">
+          <button type="button" class="video-load-btn" data-load-video>
+            <span class="play-circle" aria-hidden="true">▶</span>
+            <span>Load video: Kinetic mashrabiya (“Now”)</span>
+            <span class="video-meta">Starts at 1:19 · loads from youtube-nocookie.com only when you click</span>
+          </button>
+        </div>
+        <p class="source-line">Source: <a href="https://www.youtube.com/watch?v=t5tLY9lyxI4&amp;t=79s" target="_blank" rel="noopener noreferrer">YouTube (t5tLY9lyxI4, starts at 1:19)</a></p>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="drawer-nav-btn" data-open-drawer="barjeel">← Barjeel</button>
+      <button type="button" class="drawer-nav-btn" data-open-drawer="hawsh">Hawsh →</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       DRAWER 3: Hawsh (4 drawer images)
+       ===================================================================== -->
+  <aside id="drawer-hawsh" class="drawer" role="dialog" aria-modal="true" aria-labelledby="title-hawsh" hidden style="--accent: var(--c-hawsh); --accent-ink: #faf6f0;">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Technique 03 of 05</p>
+        <h2 id="title-hawsh" class="drawer-title">Hawsh</h2>
+        <p class="drawer-subtitle">Inner courtyard · a building’s own microclimate</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close Hawsh panel">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        Inward-facing courtyard homes turn the house itself into a thermal buffer, creating a calm, shaded pocket at the centre that stays noticeably cooler than exposed streets outside.
+      </p>
+      <div class="mechanism-box">
+        <strong>How it cools</strong>
+        <p>Walls shade the floor during midday while the open top releases stored heat toward the night sky. Cool overnight air settles inside the courtyard, giving surrounding rooms a calmer starting temperature every morning.</p>
+      </div>
+
+      <h3 class="drawer-section-title">Then vs. now</h3>
+      <figure class="compare-wrap">
+        <div class="compare">
+          <img class="compare-after" src="images/hawsh-now-louvre.webp" alt="Louvre Abu Dhabi perforated dome casting dappled light across its courtyard walkways" loading="lazy" decoding="async">
+          <img class="compare-before" src="images/hawsh-then.webp" alt="Traditional shaded hawsh courtyard surrounded by historic Emirati rooms" loading="lazy" decoding="async">
+          <span class="compare-tag compare-tag--then">Then</span>
+          <span class="compare-tag compare-tag--now">Now</span>
+          <div class="compare-divider" aria-hidden="true"></div>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare traditional hawsh courtyard and Louvre Abu Dhabi">
+          <span class="compare-handle" aria-hidden="true">↔</span>
+        </div>
+        <div class="compare-captions">
+          <div class="cap-card"><strong>Then:</strong> Shaded family courtyard anchoring inward-facing desert homes.</div>
+          <div class="cap-card"><strong>Now:</strong> Louvre Abu Dhabi—a modern microclimate canopy pairing filtered light with sea breezes.</div>
+        </div>
+      </figure>
+
+      <h3 class="drawer-section-title">More modern echoes</h3>
+      <div class="case-grid">
+        <figure class="case-card">
+          <img src="images/hawsh-now-masdar.webp" alt="Shaded pedestrian courtyard inside Masdar City" loading="lazy" decoding="async">
+          <figcaption>
+            <h4>Masdar City courtyards</h4>
+            Deeply shaded outdoor rooms encourage walking and gathering even in warm months. Source: Foster + Partners, Masdar Institute (2010).
+          </figcaption>
+        </figure>
+        <figure class="case-card">
+          <img src="images/hawsh-now-home.webp" alt="Contemporary courtyard home bringing shade and cross-ventilation indoors" loading="lazy" decoding="async">
+          <figcaption>
+            <h4>Modern courtyard home</h4>
+            Residential architects return to inward layouts with greenery and water features to cut afternoon glare and cooling loads.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="drawer-nav-btn" data-open-drawer="mashrabiya">← Mashrabiya</button>
+      <button type="button" class="drawer-nav-btn" data-open-drawer="sikka">Sikka →</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       DRAWER 4: Sikka (2 drawer images)
+       ===================================================================== -->
+  <aside id="drawer-sikka" class="drawer" role="dialog" aria-modal="true" aria-labelledby="title-sikka" hidden style="--accent: var(--c-sikka); --accent-ink: #faf6f0;">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Technique 04 of 05</p>
+        <h2 id="title-sikka" class="drawer-title">Sikka</h2>
+        <p class="drawer-subtitle">Narrow alleyway · self-shading streets</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close Sikka panel">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        Before wide asphalt boulevards, historic Gulf neighbourhoods were woven together by narrow pedestrian lanes called sikkas—built close enough that opposite buildings kept each other in shade.
+      </p>
+      <div class="mechanism-box">
+        <strong>How it cools</strong>
+        <p>Tight height-to-width proportions shield ground surfaces from baking sunlight through most of the day, while slight bends and orientations align with coastal breezes to channel moving air along the path.</p>
+      </div>
+
+      <h3 class="drawer-section-title">Then vs. now</h3>
+      <figure class="compare-wrap">
+        <div class="compare">
+          <img class="compare-after" src="images/sikka-now-masdar.webp" alt="Modern narrow shaded pedestrian lane in Masdar City" loading="lazy" decoding="async">
+          <img class="compare-before" src="images/sikka-then.webp" alt="Traditional narrow sikka lane shaded by flanking walls" loading="lazy" decoding="async">
+          <span class="compare-tag compare-tag--then">Then</span>
+          <span class="compare-tag compare-tag--now">Now</span>
+          <div class="compare-divider" aria-hidden="true"></div>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare traditional sikka alleyway and Masdar City pedestrian lane">
+          <span class="compare-handle" aria-hidden="true">↔</span>
+        </div>
+        <div class="compare-captions">
+          <div class="cap-card"><strong>Then:</strong> Traditional sikka shading walkers and channeling breezes between neighbours.</div>
+          <div class="cap-card"><strong>Now:</strong> Masdar City street canyon modelled on sikka proportions. Source: Foster + Partners, Masdar Institute (2010).</div>
+        </div>
+      </figure>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="drawer-nav-btn" data-open-drawer="hawsh">← Hawsh</button>
+      <button type="button" class="drawer-nav-btn" data-open-drawer="jus-bahar">Jus Bahar →</button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       DRAWER 5: Jus Bahar (2 drawer images — dark ink on light sand #cbb08d)
+       ===================================================================== -->
+  <aside id="drawer-jus-bahar" class="drawer" role="dialog" aria-modal="true" aria-labelledby="title-jus-bahar" hidden style="--accent: var(--c-jus-bahar); --accent-ink: #1f1711;">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Technique 05 of 05</p>
+        <h2 id="title-jus-bahar" class="drawer-title">Jus Bahar</h2>
+        <p class="drawer-subtitle">Coral stone &amp; lime · walls that breathe</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close Jus Bahar panel">×</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">
+        Coastal builders across the UAE paired porous fossilised coral stone with gypsum and lime plaster—creating thick, light-coloured walls tuned to heat and humidity rather than trapping it.
+      </p>
+      <div class="mechanism-box">
+        <strong>How it cools</strong>
+        <p>Air pockets trapped inside porous coral stone slow down heat transfer from the blinding midday sun (thermal lag), while breathable lime-gypsum finishes regulate moisture and reflect solar radiation.</p>
+      </div>
+
+      <h3 class="drawer-section-title">Then vs. now</h3>
+      <figure class="compare-wrap">
+        <div class="compare">
+          <img class="compare-after" src="images/jus-bahar-now-aac.webp" alt="Modern porous autoclaved aerated concrete (AAC) insulating building blocks" loading="lazy" decoding="async">
+          <img class="compare-before" src="images/jus-bahar-then.webp" alt="Traditional coral stone and lime plaster coastal wall" loading="lazy" decoding="async">
+          <span class="compare-tag compare-tag--then">Then</span>
+          <span class="compare-tag compare-tag--now">Now</span>
+          <div class="compare-divider" aria-hidden="true"></div>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare traditional coral stone wall and modern AAC blocks">
+          <span class="compare-handle" aria-hidden="true">↔</span>
+        </div>
+        <div class="compare-captions">
+          <div class="cap-card"><strong>Then:</strong> Porous coral stone laid with lime and gypsum mortar for natural insulation.</div>
+          <div class="cap-card"><strong>Now:</strong> Autoclaved aerated concrete (AAC) blocks—engineered micro-bubbles replicating that low-conductivity thermal buffer without harvesting marine stone.</div>
+        </div>
+      </figure>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="drawer-nav-btn" data-open-drawer="sikka">← Sikka</button>
+      <button type="button" class="drawer-nav-btn" data-open-drawer="barjeel">Barjeel →</button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const backdrop = document.getElementById("drawer-backdrop");
+      const drawers = Array.from(document.querySelectorAll(".drawer"));
+      const triggerButtons = Array.from(document.querySelectorAll("[data-open-drawer]"));
+      let activeDrawer = null;
+      let lastTrigger = null;
+
+      function resetVideos(container) {
+        container.querySelectorAll(".video-shell").forEach((shell) => {
+          const iframe = shell.querySelector("iframe");
+          if (iframe) {
+            iframe.remove();
+            const btn = shell.querySelector(".video-load-btn");
+            if (btn) btn.hidden = false;
+          }
+        });
+      }
+
+      function closeDrawer() {
+        if (!activeDrawer) return;
+        const closing = activeDrawer;
+        resetVideos(closing);
+        closing.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        document.body.classList.remove("drawer-open");
+
+        triggerButtons.forEach((btn) => {
+          if (btn.hasAttribute("aria-expanded")) {
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        window.setTimeout(() => {
+          if (!closing.classList.contains("is-open")) {
+            closing.hidden = true;
+          }
+          if (!backdrop.classList.contains("is-open")) {
+            backdrop.hidden = true;
+          }
+        }, 300);
+
+        activeDrawer = null;
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      function openDrawer(id, triggerEl) {
+        const nextDrawer = document.getElementById("drawer-" + id);
+        if (!nextDrawer) return;
+
+        if (activeDrawer && activeDrawer !== nextDrawer) {
+          resetVideos(activeDrawer);
+          activeDrawer.classList.remove("is-open");
+          activeDrawer.hidden = true;
+        }
+
+        if (!activeDrawer && triggerEl) {
+          lastTrigger = triggerEl;
+        }
+
+        triggerButtons.forEach((btn) => {
+          if (btn.hasAttribute("aria-expanded")) {
+            btn.setAttribute("aria-expanded", btn.dataset.openDrawer === id ? "true" : "false");
+          }
+        });
+
+        backdrop.hidden = false;
+        nextDrawer.hidden = false;
+        nextDrawer.querySelector(".drawer-body").scrollTop = 0;
+
+        requestAnimationFrame(() => {
+          backdrop.classList.add("is-open");
+          nextDrawer.classList.add("is-open");
+        });
+
+        document.body.classList.add("drawer-open");
+        activeDrawer = nextDrawer;
+
+        const closeBtn = nextDrawer.querySelector("[data-close-drawer]");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      triggerButtons.forEach((btn) => {
+        btn.addEventListener("click", () => openDrawer(btn.dataset.openDrawer, btn));
+      });
+
+      document.querySelectorAll("[data-close-drawer]").forEach((btn) => {
+        btn.addEventListener("click", closeDrawer);
+      });
+
+      backdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && activeDrawer) {
+          closeDrawer();
+        }
+      });
+
+      // Then vs. Now comparison sliders
+      document.querySelectorAll(".compare").forEach((wrap) => {
+        const range = wrap.querySelector(".compare-range");
+        if (!range) return;
+        const sync = () => wrap.style.setProperty("--pos", range.value + "%");
+        range.addEventListener("input", sync);
+        sync();
+      });
+
+      // Click-to-load privacy-friendly YouTube-nocookie embeds
+      document.querySelectorAll("[data-load-video]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const shell = btn.closest(".video-shell");
+          if (!shell) return;
+          const src = shell.dataset.embed;
+          const title = shell.dataset.title || "Embedded video";
+          const iframe = document.createElement("iframe");
+          iframe.src = src;
+          iframe.title = title;
+          iframe.loading = "lazy";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+          btn.hidden = true;
+          shell.appendChild(iframe);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
