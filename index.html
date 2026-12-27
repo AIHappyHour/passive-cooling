@@ -7,13 +7,10 @@
   <meta name="description" content="Explore five traditional Middle Eastern passive cooling techniques—barjeel, mashrabiya, hawsh, sikkas, and jus bahar—and how they work in the modern cityscape.">
   <meta name="theme-color" content="#81654F">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23583F2A'/%3E%3Cpath d='M9 26V8h14v18M13 26v-9h6v9M9 13h14M16 8v5' stroke='%23CEAC86' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --font-serif: Georgia, serif;
-      --font-sans: "Roboto", sans-serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
       /* Palette matched directly to the design */
       --c-barjeel: #81654F;
@@ -592,6 +589,66 @@
       border: 0;
     }
 
+    /* Zero-network click-to-load YouTube facade */
+    .video-facade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-align: center;
+      color: #FFFFFF;
+      background: radial-gradient(circle at center, #3D2E22 0%, #1F1711 100%);
+      transition: background-color 0.2s ease;
+    }
+
+    .video-facade:hover {
+      background: radial-gradient(circle at center, #4B3829 0%, #241A13 100%);
+    }
+
+    .video-facade-play {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .video-facade:hover .video-facade-play,
+    .video-facade:focus-visible .video-facade-play {
+      transform: scale(1.06);
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .video-facade-play svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+      display: block;
+    }
+
+    .video-facade-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      line-height: 1.25;
+    }
+
+    .video-facade-note {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
     .slide-panel {
       background-color: var(--accent);
       color: var(--accent-ink);
@@ -1059,6 +1116,7 @@
         alt="Desert sand dunes in soft light"
         loading="lazy"
         decoding="async"
+        fetchpriority="low"
       >
       <div class="dunes-top-scrim">
         <div class="stats-inner">
@@ -1131,7 +1189,7 @@
         </p>
       </div>
       <div class="closing-photo">
-        <img src="images/closing-ac.webp" alt="External air conditioning units covering a building wall" loading="lazy" decoding="async">
+        <img src="images/closing-ac.webp" alt="External air conditioning units covering a building wall" loading="lazy" decoding="async" fetchpriority="low">
       </div>
     </section>
 
@@ -1146,7 +1204,7 @@
         </p>
       </div>
       <div class="closing-photo">
-        <img src="images/closing-electric-grid.webp" alt="Electrical power transmission grid at sunset" loading="lazy" decoding="async">
+        <img src="images/closing-electric-grid.webp" alt="Electrical power transmission grid at sunset" loading="lazy" decoding="async" fetchpriority="low">
       </div>
     </section>
 
@@ -1158,6 +1216,7 @@
         alt="Future desert city combining traditional wind towers and greenery"
         loading="lazy"
         decoding="async"
+        fetchpriority="low"
       >
       <div class="closing-quote-scrim" aria-hidden="true"></div>
       <div class="closing-quote-inner">
@@ -1209,7 +1268,7 @@
     <div class="drawer-scroll">
       <div class="drawer-layout">
         <div class="drawer-rail">
-          <img class="drawer-rail-img" src="images/barjeel-strip.webp" alt="" loading="lazy" decoding="async">
+          <img class="drawer-rail-img" data-src="images/barjeel-strip.webp" alt="" loading="lazy" decoding="async">
           <div class="drawer-rail-top">
             <button type="button" class="drawer-back-btn" data-close-drawer aria-label="Back to techniques">←</button>
             <div class="drawer-slide-dots" aria-label="Barjeel slides">
@@ -1225,7 +1284,7 @@
         <div class="drawer-slides">
           <article id="barjeel-s1" class="tech-slide">
             <div class="slide-media">
-              <img src="images/barjeel-then.webp" alt="Traditional Barjeel wind tower" loading="lazy" decoding="async">
+              <img data-src="images/barjeel-then.webp" alt="Traditional Barjeel wind tower" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1241,7 +1300,7 @@
 
           <article id="barjeel-s2" class="tech-slide">
             <div class="slide-media">
-              <img src="images/barjeel-now-masdar.webp" alt="Modern wind tower in Masdar City" loading="lazy" decoding="async">
+              <img data-src="images/barjeel-now-masdar.webp" alt="Modern wind tower in Masdar City" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1256,7 +1315,7 @@
 
           <article id="barjeel-s3" class="tech-slide">
             <div class="slide-media">
-              <img src="images/barjeel-now-airport.webp" alt="Glass wind tower structure at Zayed International Airport in Abu Dhabi" loading="lazy" decoding="async">
+              <img data-src="images/barjeel-now-airport.webp" alt="Glass wind tower structure at Zayed International Airport in Abu Dhabi" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1271,7 +1330,7 @@
 
           <article id="barjeel-s4" class="tech-slide">
             <div class="slide-media">
-              <img src="images/barjeel-now-utah.webp" alt="Wind-catcher house in Utah" loading="lazy" decoding="async">
+              <img data-src="images/barjeel-now-utah.webp" alt="Wind-catcher house in Utah" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1301,7 +1360,7 @@
     <div class="drawer-scroll">
       <div class="drawer-layout">
         <div class="drawer-rail">
-          <img class="drawer-rail-img" src="images/mashrabiya-strip.webp" alt="" loading="lazy" decoding="async">
+          <img class="drawer-rail-img" data-src="images/mashrabiya-strip.webp" alt="" loading="lazy" decoding="async">
           <div class="drawer-rail-top">
             <button type="button" class="drawer-back-btn" data-close-drawer aria-label="Back to techniques">←</button>
             <div class="drawer-slide-dots" aria-label="Mashrabiya slides">
@@ -1316,7 +1375,7 @@
         <div class="drawer-slides">
           <article id="mashrabiya-s1" class="tech-slide">
             <div class="slide-media">
-              <img src="images/mashrabiya-then.webp" alt="Traditional wooden mashrabiya lattice screen" loading="lazy" decoding="async">
+              <img data-src="images/mashrabiya-then.webp" alt="Traditional wooden mashrabiya lattice screen" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1331,7 +1390,7 @@
 
           <article id="mashrabiya-s2" class="tech-slide">
             <div class="slide-media">
-              <img src="images/mashrabiya-now-masdar.webp" alt="Modern mashrabiya facade at Masdar City" loading="lazy" decoding="async">
+              <img data-src="images/mashrabiya-now-masdar.webp" alt="Modern mashrabiya facade at Masdar City" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1346,8 +1405,16 @@
 
           <article id="mashrabiya-s3" class="tech-slide">
             <div class="slide-media slide-media--video">
-              <div class="video-aspect">
-                <iframe width="560" height="315" data-src="https://www.youtube.com/embed/t5tLY9lyxI4?si=-hp0Q3ZbIcwI1Erh&amp;start=79" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <div class="video-aspect" data-video-slot data-video-src="https://www.youtube-nocookie.com/embed/t5tLY9lyxI4?start=79&amp;autoplay=1&amp;rel=0" data-video-title="Al Bahar Towers kinetic mashrabiya facade">
+                <button type="button" class="video-facade" data-load-video aria-label="Play video: Al Bahar Towers kinetic mashrabiya facade on YouTube">
+                  <span class="video-facade-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                  <span class="video-facade-title">Play video</span>
+                  <span class="video-facade-note">Al Bahar Towers kinetic mashrabiya · loads YouTube on click</span>
+                </button>
               </div>
             </div>
             <div class="slide-panel">
@@ -1378,7 +1445,7 @@
     <div class="drawer-scroll">
       <div class="drawer-layout">
         <div class="drawer-rail">
-          <img class="drawer-rail-img" src="images/hawsh-strip.webp" alt="" loading="lazy" decoding="async">
+          <img class="drawer-rail-img" data-src="images/hawsh-strip.webp" alt="" loading="lazy" decoding="async">
           <div class="drawer-rail-top">
             <button type="button" class="drawer-back-btn" data-close-drawer aria-label="Back to techniques">←</button>
             <div class="drawer-slide-dots" aria-label="Hawsh slides">
@@ -1394,7 +1461,7 @@
         <div class="drawer-slides">
           <article id="hawsh-s1" class="tech-slide">
             <div class="slide-media">
-              <img src="images/hawsh-then.webp" alt="Traditional shaded hawsh courtyard" loading="lazy" decoding="async">
+              <img data-src="images/hawsh-then.webp" alt="Traditional shaded hawsh courtyard" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1409,7 +1476,7 @@
 
           <article id="hawsh-s2" class="tech-slide">
             <div class="slide-media">
-              <img src="images/hawsh-now-louvre.webp" alt="Louvre Abu Dhabi latticed dome roof above the courtyard" loading="lazy" decoding="async">
+              <img data-src="images/hawsh-now-louvre.webp" alt="Louvre Abu Dhabi latticed dome roof above the courtyard" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1424,7 +1491,7 @@
 
           <article id="hawsh-s3" class="tech-slide">
             <div class="slide-media">
-              <img src="images/hawsh-now-masdar.webp" alt="Public courtyard at Masdar City" loading="lazy" decoding="async">
+              <img data-src="images/hawsh-now-masdar.webp" alt="Public courtyard at Masdar City" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1439,7 +1506,7 @@
 
           <article id="hawsh-s4" class="tech-slide">
             <div class="slide-media">
-              <img src="images/hawsh-now-home.webp" alt="Modern home designed around a central courtyard" loading="lazy" decoding="async">
+              <img data-src="images/hawsh-now-home.webp" alt="Modern home designed around a central courtyard" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1469,7 +1536,7 @@
     <div class="drawer-scroll">
       <div class="drawer-layout">
         <div class="drawer-rail">
-          <img class="drawer-rail-img" src="images/sikka-strip.webp" alt="" loading="lazy" decoding="async">
+          <img class="drawer-rail-img" data-src="images/sikka-strip.webp" alt="" loading="lazy" decoding="async">
           <div class="drawer-rail-top">
             <button type="button" class="drawer-back-btn" data-close-drawer aria-label="Back to techniques">←</button>
             <div class="drawer-slide-dots" aria-label="Sikkas slides">
@@ -1483,7 +1550,7 @@
         <div class="drawer-slides">
           <article id="sikka-s1" class="tech-slide">
             <div class="slide-media">
-              <img src="images/sikka-then.webp" alt="Traditional narrow sikka lane shaded by walls" loading="lazy" decoding="async">
+              <img data-src="images/sikka-then.webp" alt="Traditional narrow sikka lane shaded by walls" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1498,7 +1565,7 @@
 
           <article id="sikka-s2" class="tech-slide">
             <div class="slide-media">
-              <img src="images/sikka-now-masdar.webp" alt="Car-free shaded pedestrian sikka in Masdar City" loading="lazy" decoding="async">
+              <img data-src="images/sikka-now-masdar.webp" alt="Car-free shaded pedestrian sikka in Masdar City" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1528,7 +1595,7 @@
     <div class="drawer-scroll">
       <div class="drawer-layout">
         <div class="drawer-rail">
-          <img class="drawer-rail-img" src="images/jus-bahar-strip.webp" alt="" loading="lazy" decoding="async">
+          <img class="drawer-rail-img" data-src="images/jus-bahar-strip.webp" alt="" loading="lazy" decoding="async">
           <div class="drawer-rail-top">
             <button type="button" class="drawer-back-btn" data-close-drawer aria-label="Back to techniques">←</button>
             <div class="drawer-slide-dots" aria-label="Jus Bahar slides">
@@ -1542,7 +1609,7 @@
         <div class="drawer-slides">
           <article id="jus-bahar-s1" class="tech-slide">
             <div class="slide-media">
-              <img src="images/jus-bahar-then.webp" alt="Historic coral stone and lime plaster wall" loading="lazy" decoding="async">
+              <img data-src="images/jus-bahar-then.webp" alt="Historic coral stone and lime plaster wall" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1557,7 +1624,7 @@
 
           <article id="jus-bahar-s2" class="tech-slide">
             <div class="slide-media">
-              <img src="images/jus-bahar-now-aac.webp" alt="Autoclaved aerated concrete (AAC) blocks" loading="lazy" decoding="async">
+              <img data-src="images/jus-bahar-now-aac.webp" alt="Autoclaved aerated concrete (AAC) blocks" loading="lazy" decoding="async">
             </div>
             <div class="slide-panel">
               <div>
@@ -1587,18 +1654,36 @@
       let activeDrawer = null;
       let lastTrigger = null;
 
-      function activateIframes(drawer) {
-        drawer.querySelectorAll("iframe[data-src]").forEach((frame) => {
-          if (!frame.getAttribute("src")) {
-            frame.setAttribute("src", frame.dataset.src);
-          }
+      const videoFacadeTemplates = new WeakMap();
+
+      document.querySelectorAll("[data-video-slot]").forEach((slot) => {
+        videoFacadeTemplates.set(slot, slot.innerHTML);
+        slot.addEventListener("click", (e) => {
+          if (!e.target.closest("[data-load-video]")) return;
+          const src = slot.dataset.videoSrc;
+          if (!src) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = src;
+          iframe.title = slot.dataset.videoTitle || "Embedded video";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+          slot.replaceChildren(iframe);
+          iframe.focus();
+        });
+      });
+
+      function activateDrawerImages(drawer) {
+        drawer.querySelectorAll("img[data-src]").forEach((img) => {
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
         });
       }
 
-      function deactivateIframes(drawer) {
-        drawer.querySelectorAll("iframe[data-src]").forEach((frame) => {
-          if (frame.getAttribute("src")) {
-            frame.removeAttribute("src");
+      function resetVideos(drawer) {
+        drawer.querySelectorAll("[data-video-slot]").forEach((slot) => {
+          if (slot.querySelector("iframe") && videoFacadeTemplates.has(slot)) {
+            slot.innerHTML = videoFacadeTemplates.get(slot);
           }
         });
       }
@@ -1623,7 +1708,7 @@
       function closeDrawer() {
         if (!activeDrawer) return;
         const closing = activeDrawer;
-        deactivateIframes(closing);
+        resetVideos(closing);
         closing.classList.remove("is-open");
         backdrop.classList.remove("is-open");
         document.body.classList.remove("drawer-open");
@@ -1655,7 +1740,7 @@
         if (!nextDrawer) return;
 
         if (activeDrawer && activeDrawer !== nextDrawer) {
-          deactivateIframes(activeDrawer);
+          resetVideos(activeDrawer);
           activeDrawer.classList.remove("is-open");
           activeDrawer.hidden = true;
         }
@@ -1676,7 +1761,7 @@
         const scroller = nextDrawer.querySelector(".drawer-scroll");
         if (scroller) scroller.scrollTop = 0;
         syncDots(nextDrawer);
-        activateIframes(nextDrawer);
+        activateDrawerImages(nextDrawer);
 
         requestAnimationFrame(() => {
           backdrop.classList.add("is-open");
